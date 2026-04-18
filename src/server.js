@@ -1,7 +1,10 @@
 import http from "node:http";
+import { json } from "./middleware/json.js";
 
 const server = http.createServer(async (req, res) => {
   const { method, url } = req;
+
+  await json(req, res);
 
   if (method === "POST" && url === "/tasks") {
     return res.writeHead(201).end("Create task");
