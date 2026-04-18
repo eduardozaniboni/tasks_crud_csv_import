@@ -1,5 +1,8 @@
 import http from "node:http";
 import { json } from "./middleware/json.js";
+import { randomUUID } from "node:crypto";
+
+let tasks = [];
 
 const server = http.createServer(async (req, res) => {
   const { method, url } = req;
@@ -7,11 +10,22 @@ const server = http.createServer(async (req, res) => {
   await json(req, res);
 
   if (method === "POST" && url === "/tasks") {
+    const { title, description } = req.body;
+
+    tasks.push({
+      id: randomUUID(),
+      title,
+      description,
+      completed_at: null,
+      created_at: new Date(),
+      updated_at: null,
+    });
+
     return res.writeHead(201).end("Create task");
   }
 
   if (method === "GET" && url === "/tasks") {
-    return res.end("List tasks");
+    return res.end(JSON.stringify(tasks));
   }
 
   if (method === "PUT" && url === "/tasks") {
