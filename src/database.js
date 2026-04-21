@@ -36,4 +36,33 @@ export class Database {
 
     return tasks;
   }
+
+  update(table, id, data) {
+    const rowIndex = this.#database[table].findIndex((row) => row.id === id);
+
+    if (rowIndex == -1) {
+      return { message: "ID not exists" };
+    }
+
+    if (rowIndex > -1) {
+      const task = this.#database[table][rowIndex];
+
+      this.#database[table][rowIndex] = { ...task, ...data };
+
+      this.#persist();
+    }
+  }
+
+  delete(table, id) {
+    const rowIndex = this.#database[table].findIndex((row) => row.id === id);
+
+    if (rowIndex == -1) {
+      return { message: "ID not exists" };
+    }
+
+    if (rowIndex > -1) {
+      this.#database[table].splice(rowIndex, 1);
+      this.#persist();
+    }
+  }
 }

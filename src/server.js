@@ -1,46 +1,25 @@
 import http from "node:http";
 import { json } from "./middleware/json.js";
-import { randomUUID } from "node:crypto";
-import { Database } from "./database.js";
-
-const database = new Database();
+import { routes } from "./routes.js";
 
 const server = http.createServer(async (req, res) => {
   const { method, url } = req;
 
   await json(req, res);
 
-  if (method === "POST" && url === "/tasks") {
-    const { title, description } = req.body;
+  const route = routes.find((route) => {
+    return route.method === method && route.path.test(url);
+  });
 
-    const task = {
-      id: randomUUID(),
-      title,
-      description,
-      completed_at: null,
-      created_at: new Date(),
-      updated_at: null,
-    };
+  if (route) {
+    const routeParams = req.url.match(route.path);
 
-    database.insert("tasks", task);
+    const { query, ...params } = routeParams.groups;
 
-    return res.writeHead(201).end("Create task");
-  }
+    req.params = params;
+    req.query = query ? extractQueryParams(query) : {};
 
-  if (method === "GET" && url === "/tasks") {
-    return res.end(database.select("tasks"));
-  }
-
-  if (method === "PUT" && url === "/tasks/:id") {
-    return res.writeHead(204).end();
-  }
-
-  if (method === "PATCH" && url === "/tasks/:id") {
-    return res.end("Update task status");
-  }
-
-  if (method === "DELETE" && url === "/tasks/:id/completed") {
-    return res.end("Delete task");
+    return route.handler(req, res);
   }
 
   return res.writeHead(404).end("Not found");
