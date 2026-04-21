@@ -31,10 +31,20 @@ export class Database {
     return data;
   }
 
-  select(table) {
-    const tasks = JSON.stringify(this.#database[table]);
+  select(table, search) {
+    let data = this.#database[table] ?? [];
 
-    return tasks;
+    if (search) {
+      data = data.filter((row) => {
+        return Object.entries(search).some(([key, value]) => {
+          if (value) {
+            return row[key].toLowerCase().includes(value.toLowerCase());
+          }
+        });
+      });
+    }
+
+    return data;
   }
 
   update(table, id, data) {
@@ -48,6 +58,26 @@ export class Database {
       const task = this.#database[table][rowIndex];
 
       this.#database[table][rowIndex] = { ...task, ...data };
+
+      this.#persist();
+    }
+  }
+
+  updateCompletedAt(table, id, data) {
+    const rowIndex = this.#database[table].findIndex((row) => row.id === id);
+
+    if (rowIndex == -1) {
+      return { message: "ID not exists" };
+    }
+
+    if (rowIndex > -1) {
+      const task = this.#database[table][rowIndex];
+
+      if (task.completed_at) {
+        this.#database[table][rowIndex] = { ...task, completed_at: null };
+      } else {
+        this.#database[table][rowIndex] = { ...task, ...data };
+      }
 
       this.#persist();
     }

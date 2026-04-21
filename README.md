@@ -83,13 +83,13 @@ Algumas sugestões do que pode ser implementado:
 
 - [x] Desenvolver a rota `POST /tasks` para criar uma nova tarefa
 - [x] Desenvolver a rota `GET /tasks` para listar todas as tarefas
-- [ ] Implementar a funcionalidade de busca por `title` e `description` na rota `GET /tasks`
+- [x] Implementar a funcionalidade de busca por `title` e `description` na rota `GET /tasks`
 - [x] Desenvolver a rota `PUT /tasks/:id` para atualizar uma tarefa
 - [x] Adicionar a validação de existência do `id` na rota `PUT /tasks/:id`
 - [x] Desenvolver a rota `DELETE /tasks/:id` para remover uma tarefa
 - [x] Adicionar a validação de existência do `id` na rota `DELETE /tasks/:id`
-- [ ] Desenvolver a rota `PATCH /tasks/:id/complete` para marcar uma tarefa como concluída/pendente
-- [ ] Adicionar a validação de existência do `id` na rota `PATCH /tasks/:id/complete`
+- [x] Desenvolver a rota `PATCH /tasks/:id/complete` para marcar uma tarefa como concluída/pendente
+- [x] Adicionar a validação de existência do `id` na rota `PATCH /tasks/:id/complete`
 - [ ] Criar um script separado para a importação de tarefas
 - [ ] Utilizar a biblioteca `csv-parse` para ler o arquivo CSV
 - [ ] Implementar a lógica de enviar requisição para `POST /tasks` para cada linha do CSV no script de importação

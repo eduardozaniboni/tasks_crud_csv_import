@@ -29,9 +29,19 @@ export const routes = [
     method: "GET",
     path: buildRoutePath("/tasks"),
     handler: (req, res) => {
-      const tasks = database.select("tasks");
+      const { title, description } = req.query;
 
-      return res.end(tasks);
+      const tasks = database.select(
+        "tasks",
+        title || description
+          ? {
+              title: title,
+              description: description,
+            }
+          : null,
+      );
+
+      return res.end(JSON.stringify(tasks));
     },
   },
   {
@@ -61,7 +71,13 @@ export const routes = [
     handler: (req, res) => {
       const { id } = req.params;
 
-      database.updateCompletedAt("tasks", id);
+      const data = database.updateCompletedAt("tasks", id, {
+        completed_at: new Date(),
+      });
+
+      if (data) {
+        return res.writeHead(400).end(JSON.stringify(data));
+      }
 
       return res.writeHead(204).end();
     },
