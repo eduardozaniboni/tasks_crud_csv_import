@@ -54,6 +54,7 @@ export const routes = [
       const task = {
         title,
         description,
+        updated_at: new Date(),
       };
 
       const data = database.update("tasks", id, task);
@@ -73,6 +74,7 @@ export const routes = [
 
       const data = database.updateCompletedAt("tasks", id, {
         completed_at: new Date(),
+        updated_at: new Date(),
       });
 
       if (data) {
