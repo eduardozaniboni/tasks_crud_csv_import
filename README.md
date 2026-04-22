@@ -90,6 +90,6 @@ Algumas sugestões do que pode ser implementado:
 - [x] Adicionar a validação de existência do `id` na rota `DELETE /tasks/:id`
 - [x] Desenvolver a rota `PATCH /tasks/:id/complete` para marcar uma tarefa como concluída/pendente
 - [x] Adicionar a validação de existência do `id` na rota `PATCH /tasks/:id/complete`
-- [ ] Criar um script separado para a importação de tarefas
-- [ ] Utilizar a biblioteca `csv-parse` para ler o arquivo CSV
-- [ ] Implementar a lógica de enviar requisição para `POST /tasks` para cada linha do CSV no script de importação
+- [x] Criar um script separado para a importação de tarefas
+- [x] Utilizar a biblioteca `csv-parse` para ler o arquivo CSV
+- [x] Implementar a lógica de enviar requisição para `POST /tasks` para cada linha do CSV no script de importação
